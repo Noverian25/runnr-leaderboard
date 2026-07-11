@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUNNR Creator Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--dark:#111118;--card:#16161f;--border:rgba(124,58,237,0.18);
+  --purple:#7c3aed;--purple-lt:#a78bfa;--purple-bg:rgba(124,58,237,0.08);
+  --white:#ffffff;--sub:rgba(255,255,255,0.42);--gold:#f59e0b;
+  --green:#34d399;--red:#f87171;
+}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}
+.app{max-width:700px;margin:0 auto;padding:0 16px 48px}
+.header{padding:20px 0 0;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:3px}
+.logo em{color:var(--purple-lt);font-style:normal}
+.logo-sub{font-size:14px;letter-spacing:1px;color:rgba(255,255,255,0.35);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:8px}
+.live-badge{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sub)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nav{display:flex;gap:4px;padding:14px 0 20px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{background:var(--card);border:1px solid var(--border);color:var(--sub);
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 14px;
+  border-radius:20px;cursor:pointer;white-space:nowrap;transition:all .18s}
+.nav-btn:hover{color:var(--white);border-color:var(--purple)}
+.nav-btn.active{background:var(--purple);border-color:var(--purple);color:var(--white)}
+.creator-bar{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.creator-select{flex:1;background:var(--card);border:1px solid var(--border);color:var(--white);
+  font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 14px;border-radius:10px;outline:none;cursor:pointer}
+.creator-select:focus{border-color:var(--purple)}
+.refresh-btn{background:var(--card);border:1px solid var(--border);color:var(--sub);
+  font-size:18px;width:40px;height:40px;border-radius:10px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .18s}
+.refresh-btn:hover{border-color:var(--purple);color:var(--white)}
+.refresh-btn.spinning{animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px}
+.card-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--sub);margin-bottom:4px}
+.dash-hero{background:linear-gradient(135deg,#0e0e1a 0%,#1a0e2e 100%);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:12px;position:relative;overflow:hidden}
+.dash-hero::after{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;
+  border-radius:50%;border:1px solid rgba(167,139,250,0.1);pointer-events:none}
+.dash-top{display:flex;align-items:flex-start;justify-content:space-between}
+.dash-name{font-family:'Bebas Neue',cursive;font-size:32px;letter-spacing:2px;line-height:1;margin-bottom:4px}
+.dash-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;
+  padding:3px 10px;border-radius:20px;margin-bottom:16px}
+.dash-rank{font-family:'Bebas Neue',cursive;font-size:58px;letter-spacing:-1px;line-height:1;color:var(--purple-lt)}
+.dash-rank-lbl{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--sub);margin-top:-4px}
+.dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;margin-top:16px}
+.dash-stat{background:rgba(255,255,255,0.03);padding:12px 14px}
+.dash-stat-lbl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.35);margin-bottom:3px}
+.dash-stat-val{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:1px;line-height:1}
+.pts-card{display:flex;align-items:center;justify-content:space-between}
+.pts-big{font-family:'Bebas Neue',cursive;font-size:48px;letter-spacing:1px;color:var(--purple-lt);line-height:1}
+.pts-lbl{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--sub)}
+.breakdown-row{display:flex;align-items:center;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:12px}
+.breakdown-row:last-child{border-bottom:none}
+.breakdown-pts{font-family:'Bebas Neue',cursive;font-size:16px;color:var(--purple-lt)}
+.section-title{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:1.5px;margin-bottom:16px}
+.lb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:background .15s}
+.lb-row:last-child{border-bottom:none}
+.lb-row:hover{background:rgba(124,58,237,0.05);border-radius:8px;padding-left:6px;padding-right:6px;margin:0 -6px}
+.lb-rank-num{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:1px;min-width:32px;text-align:center}
+.lb-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',cursive;font-size:15px;flex-shrink:0}
+.lb-name{font-size:14px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-status-tag{font-size:10px;color:var(--sub);margin-top:1px}
+.lb-pts-val{font-family:'Bebas Neue',cursive;font-size:18px;text-align:right}
+.lb-pts-sub{font-size:10px;color:rgba(255,255,255,0.28);text-align:right}
+.pts-rule{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.pts-rule:last-child{border-bottom:none}
+.pts-icon{font-size:24px;width:40px;text-align:center;flex-shrink:0}
+.pts-rule-title{font-size:13px;font-weight:500}
+.pts-rule-sub{font-size:11px;color:var(--sub);margin-top:2px}
+.pts-rule-val{margin-left:auto;font-family:'Bebas Neue',cursive;font-size:20px;color:var(--purple-lt);white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.tier{border-radius:10px;padding:12px;border:1px solid transparent}
+.tier-name{font-size:12px;font-weight:500}
+.tier-range{font-size:10px;color:var(--sub);margin-top:2px}
+.reward-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.reward-row:last-child{border-bottom:none}
+.reward-medal{font-size:28px;width:40px;text-align:center;flex-shrink:0}
+.reward-title{font-size:13px;font-weight:500;flex:1}
+.reward-amt{font-family:'Bebas Neue',cursive;font-size:26px;color:var(--gold)}
+.prog-from-to{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.prog-status-box{text-align:center}
+.prog-status-emoji{font-size:32px}
+.prog-status-label{font-size:12px;font-weight:500;margin-top:4px}
+.prog-arrow{font-size:20px;color:var(--sub)}
+.prog-track{height:12px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;margin:14px 0 8px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--purple-lt));border-radius:10px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.prog-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.prog-pct{font-family:'Bebas Neue',cursive;font-size:32px;color:var(--purple-lt);text-align:center;margin-top:12px}
+.tip-row{font-size:12px;color:rgba(255,255,255,0.6);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;gap:8px;align-items:flex-start}
+.tip-row:last-child{border-bottom:none}
+.setup-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);align-items:flex-start}
+.setup-step:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;border-radius:50%;background:rgba(124,58,237,0.2);color:var(--purple-lt);
+  font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.step-body{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7}
+.step-body code{background:rgba(124,58,237,0.15);padding:2px 6px;border-radius:4px;font-size:11px;color:var(--purple-lt)}
+.setup-banner{background:rgba(124,58,237,0.08);border:1px dashed rgba(124,58,237,0.35);border-radius:12px;
+  padding:16px;margin-bottom:16px;font-size:12px;line-height:1.7;color:rgba(255,255,255,0.7)}
+.data-source{font-size:10px;color:rgba(255,255,255,0.2);text-align:center;margin-top:16px;letter-spacing:.5px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">RUNN<em>R</em><span class="logo-sub">Creator Hub</span></div>
+    <div class="live-badge"><div class="live-dot"></div><span id="sync-time">Live</span></div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="nav-btn active" onclick="switchView('dashboard')">👤 Dashboard</button>
+    <button class="nav-btn" onclick="switchView('leaderboard')">🏆 Leaderboard</button>
+    <button class="nav-btn" onclick="switchView('points')">⭐ Points</button>
+    <button class="nav-btn" onclick="switchView('rewards')">🎁 Rewards</button>
+    <button class="nav-btn" onclick="switchView('progress')">📈 Progress</button>
+    <button class="nav-btn" onclick="switchView('setup')">⚙️ Setup</button>
+  </div>
+
+  <!-- CREATOR SELECTOR -->
+  <div class="creator-bar" id="creator-bar">
+    <select class="creator-select" id="creator-select" onchange="selectCreator(this.value)"></select>
+    <button class="refresh-btn" id="refresh-btn" onclick="loadData()" title="Refresh">↻</button>
+  </div>
+
+  <!-- VIEWS -->
+  <div id="view-dashboard"></div>
+  <div id="view-leaderboard" class="hidden"></div>
+  <div id="view-points" class="hidden"></div>
+  <div id="view-rewards" class="hidden"></div>
+  <div id="view-progress" class="hidden"></div>
+  <div id="view-setup" class="hidden"></div>
+
+  <div class="data-source" id="data-source"></div>
+</div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────────────────────
+// Replace with your published Google Sheets CSV URL
+// File → Share → Publish to web → CSV format
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1D7f1pxTCDpmdnLK3vcuRo2s13BiCLJos13838XSXRbk/export?format=csv&gid=0";
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+let creators  = [];
+let selected  = 0;
+let usingDemo = false;
+let curView   = "dashboard";
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+// Point system:
+// +10 per approved video
+// +2  per order/sale
+// +25 bonus if 20+ approved videos in a month
+const calcPoints = (approved, orders) => (approved * 10) + (orders * 2) + (approved >= 20 ? 25 : 0);
+
+// Status tiers (adjusted for new point scale):
+// Starter  0   – 99 pts
+// Active   100 – 299 pts
+// Elite    300 – 599 pts
+// Legend   600+ pts
+const getStatus = (pts) => {
+  if (pts >= 600) return { label:"Legend", emoji:"👑", color:"#f59e0b", next:null,     nextPts:null };
+  if (pts >= 300) return { label:"Elite",  emoji:"⭐", color:"#a78bfa", next:"Legend", nextPts:600  };
+  if (pts >= 100) return { label:"Active", emoji:"🔥", color:"#34d399", next:"Elite",  nextPts:300  };
+  return             { label:"Starter",    emoji:"🚀", color:"#94a3b8", next:"Active", nextPts:100  };
+};
+
+const AVATAR_COLORS = [
+  ["#7c3aed","#a78bfa"],["#0d9488","#5eead4"],["#b45309","#fcd34d"],
+  ["#be185d","#f9a8d4"],["#1d4ed8","#93c5fd"],["#047857","#6ee7b7"],
+];
+const avatarColor = (name) => AVATAR_COLORS[(name.charCodeAt(0)||0) % AVATAR_COLORS.length];
+const initials    = (name) => name.split(" ").map(w=>w[0]||"").join("").slice(0,2).toUpperCase();
+const MEDALS = ["🥇","🥈","🥉"];
+
+// ── DEMO DATA ────────────────────────────────────────────────────────────────
+const DEMO = [
+  {name:"Mason Shrewsbury",submitted:2, approved:2, orders:42},
+  {name:"Tim Kudlinski",   submitted:8, approved:8, orders:31},
+  {name:"Cole Schwartz",   submitted:15,approved:15,orders:22},
+  {name:"Nathan Rednowers",submitted:1, approved:1, orders:20},
+  {name:"KC Andrews",      submitted:98,approved:98,orders:13},
+  {name:"Caleb McDaniel",  submitted:0, approved:0, orders:17},
+  {name:"Nick Siebecker",  submitted:4, approved:4, orders:11},
+  {name:"Lee James",       submitted:9, approved:9, orders:8 },
+  {name:"Caleb Auriemma",  submitted:9, approved:9, orders:6 },
+  {name:"David Gees",      submitted:2, approved:2, orders:5 },
+].map(c=>({...c, points:calcPoints(c.approved,c.orders)}));
+
+// ── CSV PARSE ────────────────────────────────────────────────────────────────
+function parseCSV(text){
+  const lines = text.trim().split("\n").filter(Boolean);
+  if(lines.length < 2) return [];
+  return lines.slice(1).map(line=>{
+    const cols = line.split(",").map(c=>c.replace(/"/g,"").trim());
+    const name      = cols[0]||"";
+    const submitted = parseInt(cols[1])||0;
+    const approved  = parseInt(cols[2])||0;
+    const orders    = parseInt(cols[3])||0;
+    if(!name) return null;
+    return {name, submitted, approved, orders, points:calcPoints(approved, orders)};
+  }).filter(Boolean);
+}
+
+// ── DATA LOAD ────────────────────────────────────────────────────────────────
+async function loadData(){
+  const btn = document.getElementById("refresh-btn");
+  btn.classList.add("spinning");
+  try {
+    const res  = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+    if(!res.ok) throw new Error("bad response");
+    const text = await res.text();
+    const data = parseCSV(text);
+    if(data.length === 0) throw new Error("empty");
+    creators  = data.sort((a,b)=>b.points-a.points);
+    usingDemo = false;
+  } catch(e) {
+    creators  = [...DEMO].sort((a,b)=>b.points-a.points);
+    usingDemo = true;
+  }
+  btn.classList.remove("spinning");
+  document.getElementById("sync-time").textContent = "Synced " + new Date().toLocaleTimeString();
+  document.getElementById("data-source").textContent = usingDemo
+    ? "Demo data · Connect Google Sheets via ⚙️ Setup"
+    : `Live from Google Sheets · ${creators.length} creators`;
+  buildSelect();
+  render();
+}
+
+// ── SELECT ───────────────────────────────────────────────────────────────────
+function buildSelect(){
+  const sel = document.getElementById("creator-select");
+  sel.innerHTML = creators.map((c,i)=>`<option value="${i}">${c.name}</option>`).join("");
+  sel.value = selected < creators.length ? selected : 0;
+}
+
+function selectCreator(idx){
+  selected = parseInt(idx);
+  render();
+}
+
+// ── VIEW SWITCH ───────────────────────────────────────────────────────────────
+function switchView(v){
+  curView = v;
+  document.querySelectorAll(".nav-btn").forEach((b,i)=>{
+    b.classList.toggle("active", ["dashboard","leaderboard","points","rewards","progress","setup"][i]===v);
+  });
+  const bar = document.getElementById("creator-bar");
+  bar.style.display = ["leaderboard","points","rewards","setup"].includes(v) ? "none" : "flex";
+  render();
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render(){
+  ["dashboard","leaderboard","points","rewards","progress","setup"].forEach(v=>{
+    document.getElementById("view-"+v).classList.toggle("hidden", v!==curView);
+  });
+  const c = creators[selected]||null;
+  if(curView==="dashboard" && c) renderDashboard(c);
+  if(curView==="leaderboard")    renderLeaderboard();
+  if(curView==="points")         renderPoints();
+  if(curView==="rewards")        renderRewards();
+  if(curView==="progress" && c)  renderProgress(c);
+  if(curView==="setup")          renderSetup();
+}
+
+// ── DASHBOARD ────────────────────────────────────────────────────────────────
+function renderDashboard(c){
+  const st   = getStatus(c.points);
+  const rank = selected + 1;
+  const breakdown = [
+    {label:"Approved videos", note:`${c.approved} × 10 pts`, pts:c.approved*10, icon:"🎥"},
+    {label:"Orders generated",note:`${c.orders} × 2 pts`,    pts:c.orders*2,    icon:"🛒"},
+    ...(c.approved>=20?[{label:"20+ videos bonus",note:"+25 pts",pts:25,icon:"🔥"}]:[]),
+  ];
+  document.getElementById("view-dashboard").innerHTML = `
+    <div class="dash-hero">
+      <div class="dash-top">
+        <div>
+          <div class="card-label">Creator</div>
+          <div class="dash-name">${c.name}</div>
+          <div class="dash-status" style="background:${st.color}18;color:${st.color}">${st.emoji} ${st.label}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="card-label">Leaderboard</div>
+          <div class="dash-rank">#${rank}</div>
+          <div class="dash-rank-lbl">Overall rank</div>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="dash-stat-lbl">Videos Submitted</div><div class="dash-stat-val">${c.submitted}</div></div>
+        <div class="dash-stat"><div class="dash-stat-lbl">Videos Approved</div><div class="dash-stat-val">${c.approved}</div></div>
+        <div class="dash-stat"><div class="dash-stat-lbl">Orders</div><div class="dash-stat-val">${c.orders}</div></div>
+      </div>
+    </div>
+    <div class="card pts-card">
+      <div>
+        <div class="pts-lbl">Total points</div>
+        <div class="pts-big">${c.points.toLocaleString()}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:32px">${st.emoji}</div>
+        <div style="font-size:12px;font-weight:600;color:${st.color};margin-top:4px">${st.label}</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label" style="margin-bottom:10px">Points breakdown</div>
+      ${breakdown.map((r,i)=>`
+        <div class="breakdown-row" style="${i===breakdown.length-1?'border:none':''}">
+          <span>${r.icon} ${r.label}</span>
+          <span style="color:rgba(255,255,255,0.4);font-size:11px">${r.note}</span>
+          <span class="breakdown-pts">+${r.pts}</span>
+        </div>`).join("")}
+    </div>`;
+}
+
+// ── LEADERBOARD ───────────────────────────────────────────────────────────────
+function renderLeaderboard(){
+  const rows = creators.map((c,i)=>{
+    const st = getStatus(c.points);
+    const [c1,c2] = avatarColor(c.name);
+    const medal = i<3 ? MEDALS[i] : `${i+1}`;
+    const rankColor = i===0?"#f59e0b":i===1?"#9ca3af":i===2?"#cd7c41":"rgba(255,255,255,0.35)";
+    return `
+      <div class="lb-row" onclick="selectCreator(${i});switchView('dashboard')">
+        <div class="lb-rank-num" style="color:${rankColor}">${medal}</div>
+        <div class="lb-avatar" style="background:linear-gradient(135deg,${c1},${c2})">${initials(c.name)}</div>
+        <div style="flex:1;min-width:0">
+          <div class="lb-name">${c.name}</div>
+          <div class="lb-status-tag" style="color:${st.color}">${st.emoji} ${st.label}</div>
+        </div>
+        <div>
+          <div class="lb-pts-val" style="color:${i===0?'#f59e0b':'rgba(255,255,255,.85)'}">${c.points.toLocaleString()}</div>
+          <div class="lb-pts-sub">pts</div>
+        </div>
+      </div>`;
+  }).join("");
+  document.getElementById("view-leaderboard").innerHTML = `
+    <div class="lb-header">
+      <div class="section-title">🏆 Leaderboard</div>
+      <button class="refresh-btn" onclick="loadData()" id="refresh-btn2">↻</button>
+    </div>
+    <div class="card">${rows}</div>`;
+}
+
+// ── POINTS ────────────────────────────────────────────────────────────────────
+function renderPoints(){
+  document.getElementById("view-points").innerHTML = `
+    <div class="section-title">⭐ Point System</div>
+    <div class="card">
+      ${[
+        {icon:"🎥",t:"Approved Video",        s:"Every video that gets approved",                    v:"+10 pts"},
+        {icon:"🛒",t:"Every Sale / Order",    s:"Each order generated from your content",            v:"+2 pts"},
+        {icon:"🔥",t:"20+ Approved Videos/mo",s:"Bonus for hitting the monthly volume milestone",   v:"+25 pts"},
+      ].map(r=>`
+        <div class="pts-rule">
+          <div class="pts-icon">${r.icon}</div>
+          <div><div class="pts-rule-title">${r.t}</div><div class="pts-rule-sub">${r.s}</div></div>
+          <div class="pts-rule-val">${r.v}</div>
+        </div>`).join("")}
+    </div>
+    <div class="card" style="margin-top:4px">
+      <div class="card-label" style="margin-bottom:12px">Status Tiers</div>
+      <div class="tiers">
+        ${[
+          {e:"🚀",n:"Starter",r:"0 – 99 pts",    c:"#94a3b8"},
+          {e:"🔥",n:"Active", r:"100 – 299 pts",  c:"#34d399"},
+          {e:"⭐",n:"Elite",  r:"300 – 599 pts",  c:"#a78bfa"},
+          {e:"👑",n:"Legend", r:"600+ pts",       c:"#f59e0b"},
+        ].map(t=>`
+          <div class="tier" style="border-color:${t.c}28;background:${t.c}08">
+            <div style="font-size:22px;margin-bottom:4px">${t.e}</div>
+            <div class="tier-name" style="color:${t.c}">${t.n}</div>
+            <div class="tier-range">${t.r}</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+
+// ── REWARDS ───────────────────────────────────────────────────────────────────
+function renderRewards(){
+  document.getElementById("view-rewards").innerHTML = `
+    <div class="section-title">🎁 Monthly Rewards</div>
+    <div class="card">
+      ${[
+        {m:"🥇",t:"1st Place",     a:"$150"},
+        {m:"🥈",t:"2nd Place",     a:"$75"},
+        {m:"🥉",t:"3rd Place",     a:"$50"},
+        {m:"🚀",t:"Most Improved", a:"$25"},
+      ].map(r=>`
+        <div class="reward-row">
+          <div class="reward-medal">${r.m}</div>
+          <div class="reward-title">${r.t}</div>
+          <div class="reward-amt">${r.a}</div>
+        </div>`).join("")}
+    </div>
+    <div class="card" style="margin-top:4px;text-align:center;padding:20px">
+      <div style="font-size:28px;margin-bottom:8px">🏆</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.7">
+        Leaderboard resets on the <strong style="color:#a78bfa">1st of every month</strong>.<br>
+        Winners announced in the <strong style="color:#a78bfa">RUNNR Discord</strong>.
+      </div>
+    </div>`;
+}
+
+// ── PROGRESS ──────────────────────────────────────────────────────────────────
+function renderProgress(c){
+  const st     = getStatus(c.points);
+  const fromPts = {Starter:0,Active:100,Elite:300,Legend:600}[st.label];
+  const toPts   = st.nextPts || c.points;
+  const pct     = st.next ? Math.min(100, Math.round(((c.points-fromPts)/(toPts-fromPts))*100)) : 100;
+  const rem     = st.next ? Math.max(0, toPts-c.points) : 0;
+  const nextSt  = st.next ? getStatus(st.nextPts) : null;
+  const tips = [
+    `Get more videos approved — each one earns +10 pts`,
+    `Drive more sales — each order earns +2 pts`,
+    rem>0 ? `You need ${rem.toLocaleString()} more pts to reach ${st.next}` : "You're at the top tier!",
+    c.approved<20 ? `Get ${20-c.approved} more approved videos this month for a +25 bonus` : "✓ 20-video monthly bonus already earned",
+  ];
+  document.getElementById("view-progress").innerHTML = `
+    <div class="section-title">📈 My Progress</div>
+    <div class="card">
+      <div class="card-label" style="margin-bottom:12px">Status journey</div>
+      <div class="prog-from-to">
+        <div class="prog-status-box">
+          <div class="prog-status-emoji">${st.emoji}</div>
+          <div class="prog-status-label" style="color:${st.color}">${st.label}</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:2px">Current</div>
+        </div>
+        <div class="prog-arrow">${st.next ? "→" : "✓"}</div>
+        <div class="prog-status-box">
+          ${nextSt ? `
+          <div class="prog-status-emoji">${nextSt.emoji}</div>
+          <div class="prog-status-label" style="color:rgba(255,255,255,.5)">${st.next}</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:2px">Next</div>
+          ` : `
+          <div class="prog-status-emoji">👑</div>
+          <div class="prog-status-label" style="color:#f59e0b">Legend</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:2px">Max rank!</div>
+          `}
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-labels"><span>${fromPts.toLocaleString()} pts</span><span>${toPts.toLocaleString()} pts</span></div>
+      <div class="prog-pct">${pct}%</div>
+      ${st.next ? `<div style="text-align:center;font-size:12px;color:rgba(255,255,255,.45);margin-top:8px">
+        <strong style="color:#a78bfa">${rem.toLocaleString()} points</strong> until ${st.next}
+      </div>` : `<div style="text-align:center;font-size:12px;color:#f59e0b;margin-top:8px;font-weight:500">
+        👑 You've reached the highest rank!
+      </div>`}
+    </div>
+    <div class="card">
+      <div class="card-label" style="margin-bottom:10px">How to gain points faster</div>
+      ${tips.map(t=>`<div class="tip-row"><span style="color:#7c3aed;flex-shrink:0">→</span>${t}</div>`).join("")}
+    </div>`;
+}
+
+// ── SETUP ────────────────────────────────────────────────────────────────────
+function renderSetup(){
+  document.getElementById("view-setup").innerHTML = `
+    <div class="section-title">⚙️ Connect Google Sheets</div>
+    ${usingDemo ? `<div class="setup-banner"><strong>Currently showing demo data.</strong> Connect your Google Sheet to see live creator stats.</div>` : ""}
+    <div class="card">
+      <div class="card-label" style="margin-bottom:12px">Step-by-step setup</div>
+      ${[
+        {n:"1",t:"Format your Google Sheet",b:`Row 1 = headers: <code>Name, Videos Submitted, Videos Approved, Orders</code><br>Row 2+ = one creator per row`},
+        {n:"2",t:"Publish as CSV",b:`In Google Sheets: <strong>File → Share → Publish to web</strong><br>Select: <code>Entire Document</code> → <code>Comma-separated values (.csv)</code><br>Click Publish and copy the URL`},
+        {n:"3",t:"Update SHEET_CSV_URL",b:`At the top of this HTML file, find <code>SHEET_CSV_URL</code> and replace it with your published CSV URL`},
+        {n:"4",t:"Live auto-refresh",b:`Data refreshes every 60 seconds automatically. Hit ↻ to refresh now.`},
+      ].map(s=>`
+        <div class="setup-step">
+          <div class="step-num">${s.n}</div>
+          <div><div class="step-title">${s.t}</div><div class="step-body">${s.b}</div></div>
+        </div>`).join("")}
+    </div>
+    <div class="card" style="margin-top:4px">
+      <div class="card-label" style="margin-bottom:8px">Current sheet URL</div>
+      <div style="font-size:10px;color:rgba(124,58,237,.8);word-break:break-all;line-height:1.6;
+        background:rgba(124,58,237,.07);padding:10px 12px;border-radius:8px">${SHEET_CSV_URL}</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:8px">
+        ${usingDemo ? "⚠️ Not returning valid data — check sheet permissions and column format." : "✓ Connected and returning live data."}
+      </div>
+    </div>`;
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+loadData();
+setInterval(loadData, 60000);
+</script>
+</body>
+</html>
